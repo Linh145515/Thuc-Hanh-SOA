@@ -1,0 +1,315 @@
+{
+  "info": {
+    "name": "SOA - Bai Thuc Hanh 6 (Day du)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tái dựng các request đã kiểm thử ngày 24/12/2026. Không chạy Run All: các request ghi dữ liệu cần ID và tồn kho thực tế mới. ID 4 đã bị xóa trong lần kiểm thử. Điền token mới và thông tin đăng nhập cục bộ; không commit bí mật. POST báo cáo đơn hàng tự tạo báo cáo sản phẩm; DELETE và POST lại chỉ dùng để kiểm thử riêng."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "admin",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "3",
+      "type": "string"
+    },
+    {
+      "key": "order_report_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "delete_report_id",
+      "value": "4",
+      "type": "string"
+    },
+    {
+      "key": "product_report_id",
+      "value": "6",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Dang nhap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"userName\": \"{{username}}\",\n    \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Danh sach san pham",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3001/products"
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Tao don hang",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3002/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"customer_name\": \"Tran Van B\",\n    \"customer_email\": \"tranvanb@example.com\",\n    \"items\": [\n        {\n            \"product_id\": 1,\n            \"quantity\": 2\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Them san pham",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3002/order_items",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"order_id\": {{order_id}},\n    \"product_id\": 2,\n    \"quantity\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Chi tiet don hang",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3002/orders/{{order_id}}"
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Cap nhat kho Laptop",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3001/products/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Laptop Dell XPS 13\",\n    \"description\": \"Laptop mỏng nhẹ cao cấp\",\n    \"price\": 25000000,\n    \"cost_price\": 20000000,\n    \"quantity\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Cap nhat kho iPhone",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3001/products/2",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Điện thoại iPhone 15\",\n    \"description\": \"Điện thoại flagship Apple\",\n    \"price\": 22000000,\n    \"cost_price\": 18000000,\n    \"quantity\": 14\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Kiem tra ton kho",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3001/products"
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Hoan thanh don hang",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3002/orders/{{order_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"status\": \"completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Tao bao cao don hang",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3003/reports/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"order_id\": {{order_id}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Danh sach bao cao don hang",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3003/reports/orders"
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Chi tiet bao cao don hang",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3003/reports/orders/{{order_report_id}}"
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Danh sach bao cao san pham",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3003/reports/products"
+      },
+      "response": []
+    },
+    {
+      "name": "14 - Xoa bao cao san pham",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:3003/reports/products/{{delete_report_id}}"
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Tao lai bao cao san pham",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3003/reports/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"order_report_id\": {{order_report_id}},\n    \"product_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "16 - Chi tiet bao cao san pham",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:3003/reports/products/{{product_report_id}}"
+      },
+      "response": []
+    }
+  ]
+}
